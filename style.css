@@ -2908,3 +2908,503 @@ h3 {
 .hero-text-white-light {
 	color: rgba(255, 255, 255, 0.9) !important;
 }
+
+/* ============================================================
+   ENHANCEMENT BLOCK — Hover, Typography, Animations, Navbar,
+   Responsiveness, CTA prominence
+   ============================================================ */
+
+/* ---- DESIGN TOKENS ---- */
+:root {
+	--text-xs: 0.75rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-lg: 1.125rem;
+	--text-xl: 1.25rem;
+	--text-2xl: 1.5rem;
+	--text-3xl: 1.875rem;
+	--fw-medium: 500;
+	--fw-semibold: 600;
+	--fw-extrabold: 800;
+	--transition-fast: 0.15s ease;
+	--transition-base: 0.25s ease;
+	--transition-slow: 0.45s ease;
+	--transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   TYPOGRAPHY HIERARCHY
+   ============================================================ */
+
+.eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.75rem;
+	letter-spacing: 0.18em;
+	font-weight: 900;
+}
+.eyebrow::before {
+	content: '';
+	display: inline-block;
+	width: 18px;
+	height: 2px;
+	background: currentColor;
+	border-radius: 2px;
+	flex-shrink: 0;
+}
+
+.section-heading h2 {
+	font-weight: 900;
+	letter-spacing: -0.02em;
+}
+
+.service-card h3,
+.commitment-card h3,
+.team-card h3,
+.rule-card h3,
+.csr-content h3 {
+	font-size: 1.08rem;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+}
+
+.stats-grid strong {
+	font-weight: 900;
+	letter-spacing: -0.03em;
+}
+
+/* ============================================================
+   NAVBAR POLISH
+   ============================================================ */
+
+.site-header {
+	transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+.site-header.scrolled {
+	background: rgba(241, 248, 233, 0.97);
+	box-shadow: 0 4px 30px rgba(46, 125, 50, 0.14);
+}
+.site-header.scrolled .header-inner {
+	min-height: 68px;
+	transition: min-height 0.25s ease;
+}
+.site-header.scrolled .brand img {
+	height: 60px;
+	transition: height 0.25s ease;
+}
+
+.site-nav a {
+	position: relative;
+}
+.site-nav a::after {
+	content: '';
+	position: absolute;
+	bottom: 6px;
+	left: 50%;
+	transform: translateX(-50%) scaleX(0);
+	width: 14px;
+	height: 2px;
+	border-radius: 99px;
+	background: var(--primary);
+	transition: transform 0.15s ease;
+}
+.site-nav a:hover::after,
+.site-nav a.active::after {
+	transform: translateX(-50%) scaleX(1);
+}
+.site-nav a.active {
+	color: var(--primary);
+	background: rgba(46, 125, 50, 0.11);
+	box-shadow: inset 0 0 0 1.5px rgba(46, 125, 50, 0.26);
+}
+
+/* Header CTA button */
+.header-cta {
+	position: relative;
+	overflow: hidden;
+	padding: 0.75rem 1.5rem;
+	font-size: 0.9rem;
+	letter-spacing: 0.03em;
+}
+.header-cta::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+.header-cta:hover::before { opacity: 1; }
+.header-cta:hover {
+	transform: translateY(-3px) scale(1.04) !important;
+	box-shadow: 0 12px 32px rgba(46, 125, 50, 0.42) !important;
+}
+
+/* ============================================================
+   CTA BUTTONS — PROMINENT
+   ============================================================ */
+
+.btn-primary {
+	position: relative;
+	overflow: hidden;
+	padding: 0.95rem 1.8rem;
+	font-size: 0.95rem;
+	letter-spacing: 0.03em;
+	background: linear-gradient(135deg, #1b5e20, var(--primary), var(--secondary));
+	background-size: 200% auto;
+	box-shadow:
+		0 4px 15px rgba(46, 125, 50, 0.35),
+		inset 0 1px 0 rgba(255,255,255,0.15);
+	transition: transform 0.22s ease, box-shadow 0.22s ease, background-position 0.5s ease;
+}
+.btn-primary::after {
+	content: '';
+	position: absolute;
+	top: -50%;
+	left: -65%;
+	width: 50%;
+	height: 200%;
+	background: linear-gradient(105deg, transparent, rgba(255,255,255,0.3), transparent);
+	transform: skewX(-20deg);
+	transition: left 0.55s ease;
+}
+.btn-primary:hover::after { left: 130%; }
+.btn-primary:hover,
+.btn-primary:focus-visible {
+	transform: translateY(-4px) scale(1.03);
+	background-position: right center;
+	box-shadow:
+		0 0 0 3px rgba(102, 187, 106, 0.28),
+		0 16px 36px rgba(46, 125, 50, 0.42),
+		inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+/* Pulse ring */
+@keyframes ctaPulseRing {
+	0%, 100% {
+		box-shadow:
+			0 4px 15px rgba(46, 125, 50, 0.35),
+			0 0 0 0 rgba(102, 187, 106, 0.4);
+	}
+	50% {
+		box-shadow:
+			0 4px 15px rgba(46, 125, 50, 0.35),
+			0 0 0 12px rgba(102, 187, 106, 0);
+	}
+}
+.pulse {
+	animation: ctaPulseRing 2.4s ease infinite;
+}
+
+/* Section CTA */
+.cta-panel .btn-primary {
+	padding: 1.1rem 2.6rem;
+	font-size: 1.05rem;
+	letter-spacing: 0.04em;
+}
+
+/* Secondary button */
+.btn-secondary {
+	position: relative;
+	overflow: hidden;
+	border: 1.5px solid rgba(46, 125, 50, 0.3);
+	background: rgba(255, 255, 255, 0.88);
+	backdrop-filter: blur(8px);
+	color: var(--primary);
+	font-weight: 800;
+	transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+.btn-secondary:hover {
+	border-color: var(--primary);
+	background: rgba(46, 125, 50, 0.06);
+	transform: translateY(-3px);
+	box-shadow: 0 8px 24px rgba(46, 125, 50, 0.15);
+}
+
+/* ============================================================
+   CARD HOVER INTERACTIONS
+   ============================================================ */
+
+/* Service cards */
+.service-card:hover,
+.feature-card:hover {
+	transform: translateY(-10px) scale(1.01);
+	box-shadow:
+		0 0 0 2px rgba(102, 187, 106, 0.32),
+		0 24px 56px rgba(25, 84, 40, 0.18);
+	border-color: rgba(102, 187, 106, 0.5);
+}
+.service-photo {
+	transition: transform 0.65s ease, filter 0.65s ease;
+}
+.service-card:hover .service-photo {
+	transform: scale(1.07);
+	filter: brightness(1.04) saturate(1.1);
+}
+@keyframes iconPop {
+	0%   { transform: scale(1); }
+	45%  { transform: scale(1.28) rotate(-7deg); }
+	100% { transform: scale(1); }
+}
+.service-card:hover .icon-badge {
+	animation: iconPop 0.42s var(--transition-spring, 0.4s cubic-bezier(0.34,1.56,0.64,1));
+}
+
+/* Rule cards */
+.rule-card:hover {
+	transform: translateY(-8px);
+	box-shadow:
+		0 0 0 1.5px rgba(102,187,106,0.3),
+		0 20px 44px rgba(46,125,50,0.12);
+	border-color: rgba(102,187,106,0.4);
+}
+.download-link {
+	gap: 0.5rem;
+	transition: gap 0.2s ease, color 0.2s ease;
+}
+.download-link:hover { gap: 0.85rem; color: var(--primary); }
+.download-link svg {
+	transition: transform 0.2s ease;
+}
+.download-link:hover svg { transform: translateY(3px); }
+
+/* Team cards */
+.team-card {
+	border-color: transparent;
+}
+.team-card:hover {
+	transform: translateY(-10px);
+	box-shadow: 0 20px 48px rgba(46, 125, 50, 0.15);
+	border-color: rgba(102, 187, 106, 0.38);
+}
+.team-avatar {
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.team-card:hover .team-avatar {
+	transform: scale(1.06);
+	box-shadow: 0 0 0 5px rgba(46,125,50,0.2), 0 0 0 9px rgba(102,187,106,0.1);
+}
+.team-card .btn-primary {
+	opacity: 0.85;
+	transform: translateY(4px);
+	transition: opacity 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+.team-card:hover .btn-primary {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* Story list items */
+.story-list span {
+	transition: transform 0.15s ease, background 0.15s ease, border-left-color 0.15s ease;
+	cursor: default;
+}
+.story-list span:hover {
+	transform: translateX(5px);
+	background: rgba(165, 214, 167, 0.32);
+	border-left-color: var(--primary);
+}
+
+/* Stats grid items */
+.stats-grid div {
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+	cursor: default;
+}
+.stats-grid div:hover {
+	transform: translateY(-7px) scale(1.02);
+	box-shadow: 0 24px 48px rgba(46, 125, 50, 0.32);
+}
+
+/* Cycle nodes */
+.c-node {
+	transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease, background 0.25s ease;
+}
+.c-node:hover {
+	transform: scale(1.18);
+	box-shadow: 0 16px 36px rgba(46, 125, 50, 0.22);
+	background: linear-gradient(135deg, #e8f5e9, #fff);
+}
+
+/* Commitment cards */
+.commitment-card {
+	border-color: rgba(46, 125, 50, 0.08);
+}
+.commitment-card:hover {
+	border-color: rgba(102, 187, 106, 0.38);
+	box-shadow: 0 20px 48px rgba(46, 125, 50, 0.13);
+}
+
+/* Image panels */
+.image-panel img,
+.story-image img {
+	transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.image-panel:hover img { transform: scale(1.06); }
+.story-image:hover img { transform: scale(1.06); }
+
+/* ============================================================
+   SCROLL REVEAL ENHANCEMENTS
+   ============================================================ */
+
+.reveal {
+	opacity: 0;
+	transform: translateY(28px);
+	transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+.stagger > * {
+	opacity: 0;
+	transform: translateY(24px) scale(0.97);
+	transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.stagger > *.is-visible {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+/* ============================================================
+   TESTIMONIAL IMPROVEMENTS
+   ============================================================ */
+
+.testimonial-slide {
+	transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.testimonial-slide p {
+	font-size: 1.08rem;
+	font-style: italic;
+	line-height: 1.8;
+}
+.testimonial-slide::before {
+	content: '\201C';
+	font-family: Georgia, serif;
+	font-size: 4rem;
+	line-height: 0;
+	display: block;
+	margin-bottom: 1.5rem;
+	margin-top: 1rem;
+	color: rgba(165, 214, 167, 0.45);
+}
+
+/* ============================================================
+   FOOTER LINK HOVER
+   ============================================================ */
+
+.site-footer a {
+	position: relative;
+	transition: color 0.2s ease;
+}
+.site-footer a::after {
+	content: '';
+	position: absolute;
+	bottom: -1px;
+	left: 0;
+	width: 0;
+	height: 1px;
+	background: var(--secondary);
+	transition: width 0.2s ease;
+}
+.site-footer a:hover::after { width: 100%; }
+.site-footer a:hover { color: var(--secondary); }
+
+/* ============================================================
+   TABLET RESPONSIVE — 721px to 1024px
+   ============================================================ */
+
+@media (min-width: 721px) and (max-width: 1024px) {
+	.hpro-inner {
+		grid-template-columns: 1fr;
+		padding: 0 6%;
+	}
+	.hpro-visual { display: none; }
+	.four-up {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.three-up {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.story-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+	.story-image.tall {
+		grid-row: span 2;
+		min-height: 400px;
+	}
+	.quote-testimonial-grid {
+		grid-template-columns: 1fr;
+	}
+	.mini-quote-form { margin: 1.5rem; }
+	.team-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+	.commitment-card-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE — under 480px
+   ============================================================ */
+
+@media (max-width: 480px) {
+	:root {
+		--radius-lg: 16px;
+		--radius-md: 12px;
+	}
+	.hpro-h1 { font-size: clamp(2.2rem, 11vw, 3.2rem) !important; }
+	.hpro-stats { flex-wrap: wrap; gap: 1rem; }
+	.hpro-divider { display: none; }
+	.hpro-stat { flex: 1 1 calc(50% - 0.5rem); }
+	.hpro-actions { flex-direction: column; }
+	.hpro-btn-primary,
+	.hpro-btn-ghost { width: 100%; justify-content: center; }
+	.cta-panel { flex-direction: column; text-align: center; }
+	.cta-panel .btn-primary { width: 100%; justify-content: center; }
+	.story-grid { grid-template-columns: 1fr; }
+	.story-image.tall { min-height: 260px; }
+	.commitment-card-grid { grid-template-columns: 1fr; }
+	.team-grid { grid-template-columns: 1fr; }
+	.rule-card-grid { flex-direction: column; }
+	.rule-card { min-width: 0; max-width: 100%; flex: 1 1 100%; }
+	.section-heading h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
+	.page-hero { padding: 80px 0 40px; }
+}
+
+/* ============================================================
+   WIDE DESKTOP — 1400px+
+   ============================================================ */
+
+@media (min-width: 1400px) {
+	:root { --container: 1280px; }
+	.hpro-h1 { font-size: 6.5rem !important; }
+}
+
+/* ============================================================
+   GLOBAL POLISH
+   ============================================================ */
+
+/* Styled scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+	background: linear-gradient(180deg, var(--primary), var(--secondary));
+	border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* Text selection */
+::selection {
+	background: rgba(102, 187, 106, 0.35);
+	color: #1a3d1a;
+}
+
+/* Focus ring */
+*:focus-visible {
+	outline: 2.5px solid var(--secondary);
+	outline-offset: 3px;
+	border-radius: 4px;
+}

@@ -33,6 +33,17 @@
 // ===== MAIN APP =====
 const pageName = document.body.dataset.page;
 
+// ---- Navbar scroll-shrink ----
+(function () {
+	const header = document.querySelector('.site-header');
+	if (!header) return;
+	const THRESHOLD = 60;
+	function onScroll() {
+		header.classList.toggle('scrolled', window.scrollY > THRESHOLD);
+	}
+	window.addEventListener('scroll', onScroll, { passive: true });
+	onScroll(); // run once on load
+})();
 
 document.querySelectorAll("[data-nav]").forEach((link) => {
 	if (link.dataset.nav === pageName) {
