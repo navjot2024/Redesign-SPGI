@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Careers - SPGI</title>
+	<meta name="description" content="Explore career opportunities and internship openings at SPGI.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+	<meta name="theme-color" content="#2E7D32">
+	<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%232E7D32'/></svg>">
+</head>
+<body data-page="careers">
+	<a class="skip-link" href="#main">Skip to content</a>
+	<div class="page-loader" aria-hidden="true"></div>
+
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="index.html" aria-label="Shree Pankaj Green Innovation home">
+				<img src="https://shreepankajgreeninnovation.com/assets/logo-e6eb6645-04ee-489e-8bcf-a6cfdb8b2be7-removebg-preview-DstD_trn.webp" alt="SPGI logo">
+			</a>
+
+			<nav class="site-nav" aria-label="Primary">
+				<a href="index.html" data-nav="home">Home</a>
+				<a href="about.html" data-nav="about">About</a>
+				<a href="services.html" data-nav="services">Services</a>
+				<a href="projects.html" data-nav="projects">Projects / Work</a>
+				<a href="careers.html" data-nav="careers">Careers</a>
+				<a href="contact.html" data-nav="contact">Contact</a>
+			</nav>
+
+			<a class="btn btn-primary header-cta" href="contact.html">Get Quote</a>
+		</div>
+	</header>
+
+	<main id="main" class="page-transition">
+		<section class="page-hero">
+			<div class="container narrow reveal">
+				<p class="eyebrow">Join our Team</p>
+				<h1>Internship Openings</h1>
+				<p class="lead">Build your career with SPGI and contribute to a cleaner, smarter, and greener future. Explore our current open internship roles below.</p>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="container">
+				<div class="job-grid stagger">
+					<!-- Card 1 -->
+					<article class="job-card">
+						<div class="job-card-header">
+							<h3>Frontend Web Developer Intern</h3>
+							<span class="job-badge disabled">Hiring Closed</span>
+						</div>
+						<div class="job-details">
+							<p><strong>Skills:</strong> HTML5 & CSS3, JavaScript (ES6+), React.js</p>
+							<p><strong>Experience:</strong> Fresher</p>
+							<p><strong>Location:</strong> Work From Home</p>
+							<p><strong>Salary:</strong> Unpaid Internship</p>
+						</div>
+						<button class="btn btn-secondary job-btn" disabled>Hiring Closed</button>
+					</article>
+
+					<!-- Card 2 -->
+					<article class="job-card">
+						<div class="job-card-header">
+							<h3>Backend Web Developer Intern</h3>
+							<span class="job-badge active">Open</span>
+						</div>
+						<div class="job-details">
+							<p><strong>Skills:</strong> Node.js, Express.js, MongoDB, REST API</p>
+							<p><strong>Experience:</strong> Fresher</p>
+							<p><strong>Location:</strong> Work From Home</p>
+							<p><strong>Salary:</strong> Unpaid Internship</p>
+						</div>
+						<button class="btn btn-primary job-btn" onclick="openApplicationModal('Backend Web Developer Intern')">Apply Now</button>
+					</article>
+
+					<!-- Card 3 -->
+					<article class="job-card">
+						<div class="job-card-header">
+							<h3>Android Developer Intern</h3>
+							<span class="job-badge active">Open</span>
+						</div>
+						<div class="job-details">
+							<p><strong>Skills:</strong> Flutter, Dart Basics, Android App Development, API Integration, Firebase Basics, Mobile UI Design</p>
+							<p><strong>Experience:</strong> Fresher</p>
+							<p><strong>Location:</strong> Work From Home</p>
+							<p><strong>Salary:</strong> Unpaid Internship</p>
+						</div>
+						<button class="btn btn-primary job-btn" onclick="openApplicationModal('Android Developer Intern')">Apply Now</button>
+					</article>
+
+					<!-- Card 4 -->
+					<article class="job-card">
+						<div class="job-card-header">
+							<h3>React Native Intern</h3>
+							<span class="job-badge active">Open</span>
+						</div>
+						<div class="job-details">
+							<p><strong>Skills:</strong> React Native, JavaScript</p>
+							<p><strong>Experience:</strong> Fresher</p>
+							<p><strong>Location:</strong> Work From Home</p>
+							<p><strong>Salary:</strong> Unpaid Internship</p>
+						</div>
+						<button class="btn btn-primary job-btn" onclick="openApplicationModal('React Native Intern')">Apply Now</button>
+					</article>
+
+					<!-- Card 5 -->
+					<article class="job-card">
+						<div class="job-card-header">
+							<h3>Client Executive Intern</h3>
+							<span class="job-badge active">Open</span>
+						</div>
+						<div class="job-details">
+							<p><strong>Skills:</strong> Communication Skill, Problem Solving, Sales Skill, Time Management, Emotional Control</p>
+							<p><strong>Experience:</strong> Fresher</p>
+							<p><strong>Location:</strong> Lucknow Office</p>
+							<p><strong>Salary:</strong> Unpaid Internship</p>
+						</div>
+						<button class="btn btn-primary job-btn" onclick="openApplicationModal('Client Executive Intern')">Apply Now</button>
+					</article>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Modal Form -->
+	<dialog id="applicationModal" class="application-modal">
+		<div class="modal-inner">
+			<button class="modal-close" onclick="closeApplicationModal()" aria-label="Close modal">&times;</button>
+			<h2 id="modalTitle">Apply for Internship</h2>
+			
+			<form id="applicationForm" class="modal-form" novalidate onsubmit="submitApplication(event)">
+				<input type="hidden" id="jobTitleInput" name="jobTitle">
+				
+				<div class="form-group">
+					<input type="text" name="fullName" placeholder="Full Name" required>
+				</div>
+				<div class="form-group">
+					<input type="text" name="fatherName" placeholder="Father's Name" required>
+				</div>
+				<div class="form-group">
+					<input type="tel" name="mobile" placeholder="10 digit mobile number" pattern="[0-9]{10}" required>
+				</div>
+				<div class="form-group">
+					<input type="email" name="email" placeholder="Email Address" required>
+				</div>
+				<div class="form-group">
+					<input type="date" name="dob" placeholder="mm/dd/yyyy" required>
+				</div>
+				<div class="form-group">
+					<select name="gender" required>
+						<option value="" disabled selected>Select Gender</option>
+						<option value="Male">Male</option>
+						<option value="Female">Female</option>
+						<option value="Other">Other</option>
+					</select>
+				</div>
+				<div class="form-group">
+					<input type="text" name="qualification" placeholder="Highest Qualification" required>
+				</div>
+				<div class="form-group">
+					<select name="experience" required>
+						<option value="" disabled selected>Experience</option>
+						<option value="Fresher">Fresher</option>
+						<option value="1 Year">1 Year</option>
+						<option value="2+ Years">2+ Years</option>
+					</select>
+				</div>
+				<div class="form-group full-width">
+					<textarea name="address" rows="3" placeholder="Enter Address" required></textarea>
+				</div>
+				
+				<div class="form-group full-width file-upload-group">
+					<label for="resume"><strong>Resume (PDF / DOC)</strong></label>
+					<div class="file-input-wrapper">
+						<input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+					</div>
+				</div>
+
+				<button type="submit" class="btn btn-primary submit-btn pulse">Submit Application</button>
+			</form>
+		</div>
+	</dialog>
+
+	<footer class="site-footer">
+		<div class="container footer-grid">
+			<div>
+				<a class="brand footer-brand" href="index.html">
+					<img src="https://shreepankajgreeninnovation.com/assets/logo-e6eb6645-04ee-489e-8bcf-a6cfdb8b2be7-removebg-preview-DstD_trn.webp" alt="SPGI logo">
+				</a>
+				<p>Implementing efforts for cleanliness and transparency by reusing and recycling.</p>
+			</div>
+			<div><h3>Company</h3><a href="services.html">Services</a><a href="about.html">About Us</a><a href="careers.html">Careers</a><a href="projects.html">Our Legacy</a></div>
+			<div><h3>Resources</h3><a href="services.html#faq">FAQs</a><a href="contact.html">Privacy Policy</a></div>
+			<div><h3>Get in Touch</h3><p>Tihara Road, near Talagram Tihara, Chhibramau, Kannauj, Uttar Pradesh 209721</p><a href="mailto:info@shreepankajgreeninnovation.com">info@shreepankajgreeninnovation.com</a><a href="tel:+917275286762">+91 72752 86762</a></div>
+		</div>
+		<div class="container footer-bottom"><p>© 2025 Shree Pankaj Green Innovation. All rights reserved.</p></div>
+	</footer>
+
+	<script src="app.js"></script>
+</body>
+</html>
